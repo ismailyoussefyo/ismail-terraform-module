@@ -1,0 +1,22 @@
+name: Terraform module CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: module-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  module:
+    uses: ismailyoussefyo/ismail-github-action/.github/workflows/terraform-module.yaml@f3b45713ffcb625d2071592e6a6b287cde9dd75e
+    with:
+      terraform_version: '1.13.3'
+      module_path: '.'
