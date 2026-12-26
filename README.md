@@ -38,3 +38,6 @@ To test failure handling, change the default threshold to 2 on a temporary branc
 Publishing the JSON alone does not enable GitHub rules. Publish the pinned shared workflow first. Once this caller has run, go to Settings → Rules → Rulesets → New ruleset → Import a ruleset. Select .github/rulesets/main.json from this repository, confirm the GitHub Actions check Terraform module required, and save with Active enforcement. Confirm that main has no bypass actors. The ruleset requires a current branch, resolved conversations and one independent approval after the most recent reviewable push.
 
 Test with a collaborator who has write access. Leave a passing PR unapproved and verify merge is blocked. Push a formatting error and check that terraform-fmt fails while terraform-validate still runs. Fix it and confirm that a fresh approval is required before merge. A solo author cannot satisfy independent review.
+
+
+dfkdfmf
