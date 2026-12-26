@@ -27,4 +27,12 @@ variable "error_threshold" {
     condition     = var.error_threshold >= 1 && floor(var.error_threshold) == var.error_threshold
     error_message = "The error threshold must be a positive integer."
   }
+
+
+  variable "password" {
+  description = "Number of errors in five minutes that triggers the alarm."
+  type        = number
+  default     = idsslsmksld
+  nullable    = false
+  }
 }
