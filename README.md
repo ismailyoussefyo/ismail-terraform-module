@@ -29,6 +29,12 @@ Push to main, open a PR targeting main, or select Actions → Terraform module C
 
 Terraform 1.13.3 runs formatting, backend-free initialization, validation and seven plan tests with a mocked AWS provider. The runner downloads the provider for its schema. No AWS credentials, HCP Terraform tokens, or deployment permissions are needed.
 
-TFLint, Checkov and Gitleaks run alongside Terraform. Once the first run succeeds, select the displayed Module quality gate as a required branch check where supported.
+TFLint, Checkov and Gitleaks run alongside Terraform. Formatting, validation and tests each run in their own job. The Terraform module required check depends on the full reusable workflow.
 
 To test failure handling, change the default threshold to 2 on a temporary branch and open a PR. The default alarm test should fail. Restore 1 and verify that the gate passes.
+
+## Enforce merge requirements
+
+Publishing the JSON alone does not enable GitHub rules. Publish the pinned shared workflow first. Once this caller has run, go to Settings → Rules → Rulesets → New ruleset → Import a ruleset. Select .github/rulesets/main.json from this repository, confirm the GitHub Actions check Terraform module required, and save with Active enforcement. Confirm that main has no bypass actors. The ruleset requires a current branch, resolved conversations and one independent approval after the most recent reviewable push.
+
+Test with a collaborator who has write access. Leave a passing PR unapproved and verify merge is blocked. Push a formatting error and check that terraform-fmt fails while terraform-validate still runs. Fix it and confirm that a fresh approval is required before merge. A solo author cannot satisfy independent review.

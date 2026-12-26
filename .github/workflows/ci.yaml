@@ -16,7 +16,20 @@ concurrency:
 
 jobs:
   module:
-    uses: ismailyoussefyo/ismail-github-action/.github/workflows/terraform-module.yaml@f3b45713ffcb625d2071592e6a6b287cde9dd75e
+    uses: ismailyoussefyo/ismail-github-action/.github/workflows/terraform-module.yaml@bea154fe8c27504f57e0f1358a346193d2ff1ade
     with:
       terraform_version: '1.13.3'
       module_path: '.'
+
+  required:
+    name: Terraform module required
+    needs: module
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Reject failed, skipped or cancelled module CI
+        env:
+          RESULT: ${{ needs.module.result }}
+        run: test "$RESULT" = success
